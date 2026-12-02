@@ -15,14 +15,6 @@ import dev.esophose.playerparticles.util.ParticleUtils;
 import dev.rosewood.rosegarden.RosePlugin;
 import dev.rosewood.rosegarden.manager.Manager;
 import dev.rosewood.rosegarden.scheduler.task.ScheduledTask;
-import java.awt.Color;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.Random;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -32,6 +24,15 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+
+import java.awt.Color;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class ParticleManager extends Manager implements Listener, Runnable {
 
@@ -70,7 +71,7 @@ public class ParticleManager extends Manager implements Listener, Runnable {
     @Override
     public void reload() {
         this.rosePlugin.getManager(DataManager.class).loadEffects();
-        
+
         this.rosePlugin.getScheduler().runTaskLater(() -> {
             long ticks = Settings.TICKS_PER_PARTICLE.get();
             this.particleTask = this.rosePlugin.getScheduler().runTaskTimerAsync(this, 0, ticks);
@@ -99,7 +100,7 @@ public class ParticleManager extends Manager implements Listener, Runnable {
 
     /**
      * Adds the player to the array when they join
-     * 
+     *
      * @param e The event
      */
     @EventHandler(priority = EventPriority.MONITOR)
@@ -148,7 +149,7 @@ public class ParticleManager extends Manager implements Listener, Runnable {
 
     /**
      * Removes the player from the array when they log off
-     * 
+     *
      * @param e The event
      */
     @EventHandler(priority = EventPriority.MONITOR)
@@ -163,7 +164,7 @@ public class ParticleManager extends Manager implements Listener, Runnable {
 
     /**
      * Gets the PPlayers that are loaded
-     * 
+     *
      * @return The loaded PPlayers
      */
     public Map<UUID, PPlayer> getPPlayers() {
@@ -202,7 +203,7 @@ public class ParticleManager extends Manager implements Listener, Runnable {
             if (player != null && !ParticleUtils.isPlayerInvisible(player) && permissionManager.isWorldEnabled(player.getWorld().getName()))
                 for (ParticlePair particles : pplayer.getActiveParticles())
                     this.displayParticles(pplayer, particles, player.getEyeLocation().add(0, -0.6, 0));
-            
+
             // Loop for FixedParticleEffects
             // Don't spawn particles if the world doesn't allow it
             for (FixedParticleEffect effect : pplayer.getFixedParticles())
@@ -239,8 +240,8 @@ public class ParticleManager extends Manager implements Listener, Runnable {
 
     /**
      * Displays particles at the given player location with their settings
-     * 
-     * @param pplayer The PPlayer to spawn the particles for
+     *
+     * @param pplayer  The PPlayer to spawn the particles for
      * @param particle The ParticlePair to use for getting particle settings
      * @param location The location to display at
      */
@@ -251,7 +252,7 @@ public class ParticleManager extends Manager implements Listener, Runnable {
         if (Settings.TOGGLE_ON_COMBAT.get() && particle.getStyle().canToggleWithCombat() && pplayer.isInCombat())
             return;
 
-        if (!pplayer.isInAllowedRegion())
+        if (!pplayer.isInAllowedRegion() || pplayer.isDead())
             return;
 
         if (pplayer.isInLimitedRegion() && particle.isHiddenWhenLimited())
@@ -289,21 +290,21 @@ public class ParticleManager extends Manager implements Listener, Runnable {
      *
      * @param particle The ParticlePair that contains the particle's data
      * @param location The central location of the particles
-     * @param player The player that the particles are spawning on - null for fixed effects
+     * @param player   The player that the particles are spawning on - null for fixed effects
      * @return A List of PParticles to spawn
      */
-    private List<PParticle> getParticlesWithPlayer(ParticlePair particle, Location location, Player player){
-      List<PParticle> particles = particle.getStyle().getParticles(particle, location, player);
-      return particles != null ? particles :  particle.getStyle().getParticles(particle, location);
+    private List<PParticle> getParticlesWithPlayer(ParticlePair particle, Location location, Player player) {
+        List<PParticle> particles = particle.getStyle().getParticles(particle, location, player);
+        return particles != null ? particles : particle.getStyle().getParticles(particle, location);
     }
 
     /**
      * An alternative method used for event styles
      *
-     * @param pplayer The PPlayer the particles are spawning from, nullable for special cases
-     * @param world The world the particles are spawning in
-     * @param particle The ParticlePair to use for getting particle settings
-     * @param particles The particles to display
+     * @param pplayer     The PPlayer the particles are spawning from, nullable for special cases
+     * @param world       The world the particles are spawning in
+     * @param particle    The ParticlePair to use for getting particle settings
+     * @param particles   The particles to display
      * @param isLongRange If the particle can be viewed from long range
      */
     public void displayParticles(PPlayer pplayer, World world, ParticlePair particle, List<PParticle> particles, boolean isLongRange) {
@@ -313,11 +314,11 @@ public class ParticleManager extends Manager implements Listener, Runnable {
     /**
      * An alternative method used for event styles
      *
-     * @param pplayer The PPlayer the particles are spawning from, nullable for special cases
-     * @param world The world the particles are spawning in
-     * @param particle The ParticlePair to use for getting particle settings
-     * @param particles The particles to display
-     * @param isLongRange If the particle can be viewed from long range
+     * @param pplayer           The PPlayer the particles are spawning from, nullable for special cases
+     * @param world             The world the particles are spawning in
+     * @param particle          The ParticlePair to use for getting particle settings
+     * @param particles         The particles to display
+     * @param isLongRange       If the particle can be viewed from long range
      * @param ignorePlayerState If the player's visibility state should be ignored
      */
     public void displayParticles(PPlayer pplayer, World world, ParticlePair particle, List<PParticle> particles, boolean isLongRange, boolean ignorePlayerState) {
@@ -343,7 +344,7 @@ public class ParticleManager extends Manager implements Listener, Runnable {
 
     /**
      * Displays particles at the given fixed effect location
-     * 
+     *
      * @param fixedEffect The fixed effect to display
      */
     private void displayFixedParticleEffect(FixedParticleEffect fixedEffect) {
@@ -354,7 +355,7 @@ public class ParticleManager extends Manager implements Listener, Runnable {
 
     /**
      * Gets the rainbow OrdinaryColor for particle spawning with data 'rainbow'
-     * 
+     *
      * @return The rainbow OrdinaryColor for particle spawning with data 'rainbow'
      */
     public OrdinaryColor getRainbowParticleColor() {
@@ -374,27 +375,27 @@ public class ParticleManager extends Manager implements Listener, Runnable {
 
     /**
      * Gets the rainbow NoteColor for particle spawning with data 'rainbow'
-     * 
+     *
      * @return The rainbow NoteColor for particle spawning with data 'rainbow'
      */
     public NoteColor getRainbowNoteParticleColor() {
         int note = ((int) Math.round(24 - 24 / 360.0 * this.hue) + 7) % 24;
         return new NoteColor(note);
     }
-    
+
     /**
      * Gets a randomized OrdinaryColor for particle spawning with data 'random'
-     * 
+     *
      * @return A randomized OrdinaryColor for particle spawning with data 'random'
      */
     public OrdinaryColor getRandomParticleColor() {
         Color rgb = new Color(this.random.nextInt(256), this.random.nextInt(256), this.random.nextInt(256));
         return new OrdinaryColor(rgb.getRed(), rgb.getGreen(), rgb.getBlue());
     }
-    
+
     /**
      * Gets a randomized NoteColor for particle spawning with data 'random'
-     * 
+     *
      * @return A randomized NoteColor for particle spawning with data 'random'
      */
     public NoteColor getRandomNoteParticleColor() {
