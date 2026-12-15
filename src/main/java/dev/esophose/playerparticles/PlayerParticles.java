@@ -121,7 +121,13 @@ public class PlayerParticles extends RosePlugin {
             Class.forName("org.spigotmc.SpigotConfig");
             return true;
         } catch (ClassNotFoundException e) {
-            return false;
+            // Paper and its forks (Canvas/Folia, ...) no longer ship SpigotConfig; treat Paper-derived servers as Spigot-compatible.
+            try {
+                Class.forName("io.papermc.paper.PaperBootstrap");
+                return true;
+            } catch (ClassNotFoundException ignored) {
+                return false;
+            }
         }
     }
 
