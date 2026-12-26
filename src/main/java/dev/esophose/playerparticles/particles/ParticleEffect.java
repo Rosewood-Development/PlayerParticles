@@ -85,6 +85,7 @@ public enum ParticleEffect {
     FISHING("WATER_WAKE", Collections.singletonList("FISHING_ROD")),
     FLAME("FLAME", Collections.singletonList("BLAZE_POWDER")),
     FLASH("FLASH", Collections.singletonList("GOLD_INGOT"), false, NMSUtil.getVersionNumber() > 21 || (NMSUtil.getVersionNumber() == 21 && NMSUtil.getMinorVersionNumber() >= 9) ? ParticleDataType.COLORABLE_TRANSPARENCY : ParticleDataType.NONE), // Also no thank you
+    FREEZING("FREEZING", Collections.singletonList("ICE")),
     GEYSER("GEYSER", Collections.singletonList("POTENT_SULFUR"), false, ParticleDataType.NONE), // Disabled by default, spawns way too many particles
     GEYSER_BASE("GEYSER_BASE", Collections.singletonList("SULFUR")),
     GEYSER_POOF("GEYSER_POOF", Collections.singletonList("MUSIC_DISC_BOUNCE")),
@@ -102,7 +103,7 @@ public enum ParticleEffect {
     ITEM("ITEM_CRACK", Collections.singletonList("ITEM_FRAME"), ParticleDataType.ITEM),
     ITEM_COBWEB("ITEM_COBWEB", Arrays.asList("COBWEB", "WEB")),
     ITEM_SLIME("SLIME", Collections.singletonList("SLIME_BALL")),
-    ITEM_SNOWBALL("SNOWBALL", Arrays.asList("SNOWBALL", "SNOW_BALL")),
+    ITEM_SNOWBALL("SNOWBALL", Arrays.asList("SNOWBALL", "SNOW_BALL")), // Removed in Minecraft 26.4
     LANDING_HONEY("LANDING_HONEY", Collections.singletonList("HONEY_BLOCK")),
     LANDING_LAVA("LANDING_LAVA", Collections.singletonList("ORANGE_DYE")),
     LANDING_OBSIDIAN_TEAR("LANDING_OBSIDIAN_TEAR", Collections.singletonList("NETHERITE_BLOCK")),
