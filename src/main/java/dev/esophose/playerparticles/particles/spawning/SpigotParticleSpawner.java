@@ -47,6 +47,8 @@ public class SpigotParticleSpawner extends ParticleSpawner {
             data = new GeyserBase(1, 0F);
         } else if (particleEffect == ParticleEffect.GEYSER_POOF) {
             data = new GeyserBase(1, 1.0F);
+        } else if ((NMSUtil.getVersionNumber() > 26 || (NMSUtil.getMinorVersionNumber() == 26 || NMSUtil.getMinorVersionNumber() >= 4)) && particleEffect == ParticleEffect.CURRENT_DOWN) {
+            data = 0F;
         } else {
             data = null;
         }
