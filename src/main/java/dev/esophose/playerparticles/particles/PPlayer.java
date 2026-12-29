@@ -4,6 +4,10 @@ import dev.esophose.playerparticles.api.PlayerParticlesAPI;
 import dev.esophose.playerparticles.config.Settings;
 import dev.esophose.playerparticles.styles.ParticleStyle;
 import dev.esophose.playerparticles.util.ParticleUtils;
+import org.bukkit.Bukkit;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -11,9 +15,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
-import org.bukkit.Bukkit;
-import org.bukkit.command.CommandSender;
-import org.bukkit.entity.Player;
 
 public class PPlayer {
 
@@ -36,7 +37,7 @@ public class PPlayer {
      * A map of FixedParticleEffects this user has applied
      */
     private Map<Integer, FixedParticleEffect> fixedParticles;
-    
+
     /**
      * If True, the player will not see any particles spawned by the plugin
      */
@@ -46,7 +47,7 @@ public class PPlayer {
      * If True, the player will not see their own particles spawned by the plugin (excludes fixed effects)
      */
     private boolean particlesHiddenSelf;
-    
+
     /**
      * If the player is moving
      */
@@ -69,18 +70,18 @@ public class PPlayer {
 
     /**
      * Constructs a new PPlayer
-     * 
-     * @param uuid The player UUID
-     * @param particleGroups The ParticleGroups this PPlayer has
-     * @param fixedParticles The FixedParticleEffects this PPlayer has
-     * @param particlesHidden If this player has all particles hidden from view
+     *
+     * @param uuid                The player UUID
+     * @param particleGroups      The ParticleGroups this PPlayer has
+     * @param fixedParticles      The FixedParticleEffects this PPlayer has
+     * @param particlesHidden     If this player has all particles hidden from view
      * @param particlesHiddenSelf If this player has their own particles hidden from view
      */
     public PPlayer(UUID uuid, Map<String, ParticleGroup> particleGroups, Map<Integer, FixedParticleEffect> fixedParticles, boolean particlesHidden, boolean particlesHiddenSelf) {
         this.playerUUID = uuid;
         this.particleGroups = particleGroups;
         this.fixedParticles = fixedParticles;
-        
+
         this.particlesHidden = particlesHidden;
         this.particlesHiddenSelf = particlesHiddenSelf;
 
@@ -92,7 +93,7 @@ public class PPlayer {
 
     /**
      * Gets the player's UUID
-     * 
+     *
      * @return The player's UUID
      */
     public UUID getUniqueId() {
@@ -114,19 +115,19 @@ public class PPlayer {
     public void clearCachedPlayer() {
         this.cachedPlayer = null;
     }
-    
+
     /**
      * Gets the underlying CommandSender who executed the command
-     * 
+     *
      * @return The destination for messages
      */
     public CommandSender getUnderlyingExecutor() {
         return this.getPlayer();
     }
-    
+
     /**
      * Gets if the Player can see particles spawned by the plugin or not
-     * 
+     *
      * @return True if the player can see particles, otherwise false
      */
     public boolean canSeeParticles() {
@@ -141,10 +142,10 @@ public class PPlayer {
     public boolean canSeeOwnParticles() {
         return !this.particlesHiddenSelf;
     }
-    
+
     /**
      * Sets if the player can see particles spawned by the plugin or not
-     * 
+     *
      * @param hidden True if the player can see particles, otherwise false
      */
     public void setParticlesHidden(boolean hidden) {
@@ -162,22 +163,22 @@ public class PPlayer {
 
     /**
      * Get a map of ParticleGroups this user has saved
-     * 
+     *
      * @return A List of ParticleGroups this player has
      */
     public Map<String, ParticleGroup> getParticleGroups() {
         return this.particleGroups;
     }
-    
+
     /**
      * Sets the player's movement state
-     * 
+     *
      * @param isMoving true if the player is moving, otherwise false if they are standing still
      */
     public void setMoving(boolean isMoving) {
         this.isMoving = isMoving;
     }
-    
+
     /**
      * @return true if the player is moving, otherwise false
      */
@@ -235,7 +236,7 @@ public class PPlayer {
 
     /**
      * Gets a ParticleGroup this player has by its name
-     * 
+     *
      * @param name The name of the ParticleGroup
      * @return The target named ParticleGroup
      */
@@ -245,7 +246,7 @@ public class PPlayer {
 
     /**
      * Get the effect/style/data for particles this player has set
-     * 
+     *
      * @return A List of ParticlePairs this player has set
      */
     public Collection<ParticlePair> getActiveParticles() {
@@ -254,7 +255,7 @@ public class PPlayer {
 
     /**
      * Get the PPlayer's active ParticleGroup
-     * 
+     *
      * @return A ParticleGroup of this player's active particles
      */
     public ParticleGroup getActiveParticleGroup() {
@@ -263,7 +264,7 @@ public class PPlayer {
 
     /**
      * Get all ParticlePairs with a style matching the input
-     * 
+     *
      * @param style The style to match
      * @return A List of ParticlePairs with a matching style
      */
@@ -273,7 +274,7 @@ public class PPlayer {
 
     /**
      * Get a ParticlePair by its id
-     * 
+     *
      * @param id The id of the ParticlePair
      * @return A ParticlePair with the given id, otherwise null
      */
@@ -283,7 +284,7 @@ public class PPlayer {
 
     /**
      * Get the effect/style/data for all fixed particles this has has set
-     * 
+     *
      * @return A collection of FixedParticleEffects this player has set
      */
     public Collection<FixedParticleEffect> getFixedParticles() {
@@ -301,7 +302,7 @@ public class PPlayer {
 
     /**
      * Get a FixedParticleEffect this player owns by id
-     * 
+     *
      * @param id The id
      * @return The FixedParticleEffect the player owns
      */
@@ -311,7 +312,7 @@ public class PPlayer {
 
     /**
      * Gets a set of ids of all fixed effect this player has
-     * 
+     *
      * @return A set of Integer ids this player's fixed effects have
      */
     public Set<Integer> getFixedEffectIds() {
@@ -320,7 +321,7 @@ public class PPlayer {
 
     /**
      * Adds a fixed effect
-     * 
+     *
      * @param fixedEffect The fixed effect to add
      */
     public void addFixedEffect(FixedParticleEffect fixedEffect) {
@@ -329,7 +330,7 @@ public class PPlayer {
 
     /**
      * Removes a fixed effect for the given pplayer with the given id
-     * 
+     *
      * @param id The id of the fixed effect to remove
      */
     public void removeFixedEffect(int id) {
@@ -338,7 +339,7 @@ public class PPlayer {
 
     /**
      * Gets the next Id for a player's fixed effects
-     * 
+     *
      * @return The next available fixed effect id
      */
     public int getNextFixedEffectId() {
@@ -347,16 +348,16 @@ public class PPlayer {
 
     /**
      * Gets the next Id for a player's active particles
-     * 
+     *
      * @return The next available active particle id
      */
     public int getNextActiveParticleId() {
         return ParticleUtils.getSmallestPositiveInt(this.getActiveParticles().stream().mapToInt(ParticlePair::getId).toArray());
     }
-    
+
     /**
      * Gets the primary particle (ID 1) for the PPlayer
-     * 
+     *
      * @return The particle with an ID of 1 for the PPlayer or a new one if one doesn't exist
      */
     public ParticlePair getPrimaryParticle() {
@@ -391,4 +392,8 @@ public class PPlayer {
         PlayerParticlesAPI.getInstance().savePlayerParticleGroup(this.getPlayer(), activeGroup);
     }
 
+    public boolean isDead() {
+        Player player = getPlayer();
+        return player == null || player.isDead();
+    }
 }
