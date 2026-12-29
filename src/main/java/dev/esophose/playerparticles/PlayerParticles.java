@@ -23,6 +23,7 @@ import dev.rosewood.rosegarden.RosePlugin;
 import dev.rosewood.rosegarden.config.SettingHolder;
 import dev.rosewood.rosegarden.hook.PlaceholderAPIHook;
 import dev.rosewood.rosegarden.manager.Manager;
+import dev.rosewood.rosegarden.utils.NMSUtil;
 import java.util.Arrays;
 import java.util.List;
 import org.bukkit.Bukkit;
@@ -48,7 +49,7 @@ public class PlayerParticles extends RosePlugin {
      */
     @Override
     protected void enable() {
-        if (!this.isSpigot()) {
+        if (!NMSUtil.isSpigotOrFork()) {
             this.getLogger().severe("This plugin is only compatible with Spigot and other forks. CraftBukkit is not supported. Disabling PlayerParticles.");
             Bukkit.getPluginManager().disablePlugin(this);
             return;
@@ -71,7 +72,7 @@ public class PlayerParticles extends RosePlugin {
 
     @Override
     public void onLoad() {
-        if (this.isSpigot())
+        if (NMSUtil.isSpigotOrFork())
             WorldGuardHook.initialize();
     }
 
@@ -112,18 +113,5 @@ public class PlayerParticles extends RosePlugin {
     public static PlayerParticles getInstance() {
         return INSTANCE;
     }
-
-    /**
-     * @return true if the server is running Spigot or a fork, false otherwise
-     */
-    private boolean isSpigot() {
-        try {
-            Class.forName("org.spigotmc.SpigotConfig");
-            return true;
-        } catch (ClassNotFoundException e) {
-            return false;
-        }
-    }
-
 
 }
